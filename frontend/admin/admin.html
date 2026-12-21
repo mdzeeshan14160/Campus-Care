@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Care | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <h2>Campus Care</h2>
+            <span>Admin Panel</span>
+        </div>
+        <div class="header-right">
+            <span id="adminEmail">Admin</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
+    <main class="container">
+        <section class="welcome-section">
+            <h1>Admin Dashboard</h1>
+            <p>Manage and monitor campus complaints.</p>
+        </section>
+        <!-- Dashboard Statistics -->
+        <section class="stats-container">
+            <div class="stat-card">
+                <h3>Total Complaints</h3>
+                <p id="totalComplaints">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Submitted</h3>
+                <p id="submittedComplaints">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Working on Problem</h3>
+                <p id="workingComplaints">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Resolved</h3>
+                <p id="resolvedComplaints">0</p>
+            </div>
+        </section>
+        <!-- Complaint Management -->
+        <section class="complaints-section">
+            <div class="section-header">
+                <div>
+                    <h2>All Complaints</h2>
+                    <p>View and manage student and faculty complaints.</p>
+                </div>
+                <button id="refreshBtn">Refresh</button>
+            </div>
+            <div class="filter-section">
+                <input type="text" id="searchInput" placeholder="Search complaints...">
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="Working on Problem">Working on Problem</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+            <div id="message"></div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Submitted By</th>
+                            <th>Photo</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintTable">
+                        <tr>
+                            <td colspan="10">Loading complaints...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Campus Care - Intelligent Campus Grievance Management Platform</p>
+    </footer>
+    <script src="admin.js"></script>
+</body>
+</html>

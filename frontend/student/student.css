@@ -1,0 +1,308 @@
+/* Basic settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f3f6f5;
+    color: #263330;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: #173d3a;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 28px 18px;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #d5e4e0;
+    text-decoration: none;
+    padding: 13px 12px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #28665e;
+    color: white;
+}
+
+/* Logout */
+.logout-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 18px;
+    width: calc(100% - 36px);
+    padding: 12px;
+    border: 1px solid #76938d;
+    border-radius: 7px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+/* Main content */
+.main-content {
+    margin-left: 230px;
+    padding: 30px;
+}
+
+/* Header */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.topbar p {
+    color: #78837f;
+    font-size: 13px;
+}
+
+.profile {
+    background: #dcece8;
+    color: #17645a;
+    padding: 11px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Overview */
+#dashboard h2,
+.content-card h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e5ebe8;
+}
+
+.stat-card h3 {
+    color: #08776b;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #707d78;
+    font-size: 12px;
+}
+
+/* Content cards */
+.content-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e5ebe8;
+    margin-bottom: 30px;
+}
+
+.section-description {
+    color: #7a8580;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5ded9;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #08776b;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Anonymous option */
+.anonymous-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+/* Submit button */
+.submit-btn {
+    background: #08776b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.submit-btn:hover {
+    background: #065b52;
+}
+
+.form-message {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* Complaints table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th,
+td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8eeeb;
+    font-size: 13px;
+}
+
+th {
+    background: #f3f7f5;
+    color: #42514b;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #fff2d9;
+    color: #946000;
+}
+
+.status.working {
+    background: #e2efff;
+    color: #245b9b;
+}
+
+.status.resolved {
+    background: #e0f4e8;
+    color: #217346;
+}
+
+/* Mobile responsive */
+@media (max-width: 850px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar nav a {
+        margin: 0;
+    }
+
+    .logout-btn {
+        position: static;
+        width: auto;
+        margin-top: 15px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+}

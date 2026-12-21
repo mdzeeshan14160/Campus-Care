@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Care - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-card">
+            <!-- Logo and heading -->
+            <div class="login-heading">
+                <div class="logo">CC</div>
+                <h1>Campus Care</h1>
+                <p>
+                    Sign in to access campus support
+                    and track campus issues.
+                </p>
+            </div>
+            <!-- Role selection -->
+            <div class="role-selection">
+                <button type="button" class="role-btn active" data-role="Student">Student</button>
+                <button type="button" class="role-btn" data-role="Faculty">Faculty</button>
+                <button type="button" class="role-btn" data-role="Admin">Admin</button>
+            </div>
+            <!-- Login form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email or ID</label>
+                    <input type="text" id="email" placeholder="Enter your email or ID" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-box">
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <button type="button" id="togglePassword">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <!-- Forgot password -->
+            <a href="#" id="forgotPassword" class="forgot-link">Forgot Password?</a>
+            <!-- Login message -->
+            <p id="message" class="message"></p>
+        </div>
+        <p class="footer-text">
+            Campus Care | College Grievance Management System
+        </p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
