@@ -1,0 +1,171 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard - Campus Care</title>
+    <link rel="stylesheet" href="faculty.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>Campus Care</h2>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#new-complaint">New Complaint</a>
+            <a href="#my-complaints">My Complaints</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Faculty Dashboard</h1>
+                <p>Welcome to Campus Care</p>
+            </div>
+
+            <div class="profile">
+                Faculty
+            </div>
+        </header>
+
+        <section id="dashboard">
+            <h2>Overview</h2>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3 id="totalCount">0</h3>
+                    <p>Total Complaints</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="pendingCount">0</h3>
+                    <p>Submitted</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="workingCount">0</h3>
+                    <p>Working on Problem</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="resolvedCount">0</h3>
+                    <p>Resolved</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="new-complaint" class="content-card">
+            <h2>Submit a Complaint</h2>
+
+            <p class="section-description">
+                Report any problem related to campus facilities.
+            </p>
+
+            <form id="complaintForm">
+
+                <div class="form-group">
+                    <label for="title">Complaint Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Enter complaint title"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Classroom</option>
+                        <option>Laboratory</option>
+                        <option>Sanitation</option>
+                        <option>Drinking Water</option>
+                        <option>Transportation</option>
+                        <option>Electricity</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter building, floor or location"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        rows="4"
+                        placeholder="Explain the problem..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo">Upload Photo (Optional)</label>
+                    <input type="file" id="photo" accept="image/*">
+                </div>
+
+                <div class="anonymous-option">
+                    <input type="checkbox" id="anonymous">
+                    <label for="anonymous">Submit anonymously</label>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Complaint
+                </button>
+
+                <p id="formMessage" class="form-message"></p>
+
+            </form>
+        </section>
+
+        <section id="my-complaints" class="content-card">
+
+            <h2>My Complaints</h2>
+
+            <p class="section-description">
+                Track your complaints and read admin feedback.
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Admin Feedback</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaintTable">
+                        <tr>
+                            <td colspan="5">Loading complaints...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="faculty.js"></script>
+
+</body>
+</html>
+```
