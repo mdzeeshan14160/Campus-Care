@@ -1,5 +1,14 @@
 # Campus Care – Campus Grievance & Feedback Management Platform
 
+## Quick Links
+
+- **Live Website:** https://campus-care-e8ce9.web.app
+- **GitHub Repository:** https://github.com/mdzeeshan14160/Campus-Care
+
+**To explore the project, open the Live Website link above.**
+
+---
+
 Campus Care is a web-based platform designed to make reporting and managing campus problems easier. Students and faculty can submit complaints, track their status, and receive feedback from the administration.
 
 ## Problem Statement
@@ -78,19 +87,11 @@ Campus-Grievance-Platform/
         └── campus.jpg
 ```
 
-## Live Website
-
-**Website:** https://campus-care-e8ce9.web.app
-
-**GitHub Repository:** https://github.com/mdzeeshan14160/Campus-Care
-
-
 ## How to Explore the Project
 
-1. Open the live website using the link above.
+1. Open the [Live Website](https://campus-care-e8ce9.web.app).
 2. Register or log in as a Student, Faculty member, or Admin.
 3. Submit a campus complaint using the dashboard.
 4. Log in as Admin to view and manage complaints.
 5. Update complaint status and provide feedback.
-6. Log in as the complaint owner to track its status and view admin feedback.
-
+6. Log in as the complaint owner to track its status and feedback.
