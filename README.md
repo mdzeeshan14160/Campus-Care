@@ -84,21 +84,13 @@ Campus-Grievance-Platform/
 
 **GitHub Repository:** https://github.com/mdzeeshan14160/Campus-Care
 
-## Setup Instructions
 
-To run the frontend locally:
+## How to Explore the Project
 
-1. Download or clone this repository.
-2. Open the project folder in VS Code.
-3. Configure the Google Apps Script API URL in the frontend JavaScript files.
-4. Set up a Google Spreadsheet with the required `Users` and `Complaints` sheets.
-5. Configure Google Apps Script to connect to the spreadsheet and Google Drive photo folder.
-6. Deploy the Apps Script as a web app and configure its URL in the frontend.
-7. Open `index.html` using Live Server.
+1. Open the live website using the link above.
+2. Register or log in as a Student, Faculty member, or Admin.
+3. Submit a campus complaint using the dashboard.
+4. Log in as Admin to view and manage complaints.
+5. Update complaint status and provide feedback.
+6. Log in as the complaint owner to track its status and view admin feedback.
 
-To deploy using Firebase Hosting:
-
-```bash
-npm install -g firebase-tools
-firebase login
-firebase init hosting
