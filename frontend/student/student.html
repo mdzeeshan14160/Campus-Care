@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,46 +8,51 @@
     <link rel="stylesheet" href="student.css">
 </head>
 <body>
-    <!-- Sidebar -->
+
     <aside class="sidebar">
         <h2>Campus Care</h2>
+
         <nav>
             <a href="#dashboard" class="active">Dashboard</a>
             <a href="#new-complaint">New Complaint</a>
             <a href="#my-complaints">My Complaints</a>
         </nav>
+
         <button id="logoutBtn" class="logout-btn">Logout</button>
     </aside>
 
-    <!-- Main content -->
     <main class="main-content">
-        <!-- Header -->
+
         <header class="topbar">
             <div>
                 <h1>Student Dashboard</h1>
                 <p>Welcome to Campus Care</p>
             </div>
+
             <div class="profile">
                 Student
             </div>
         </header>
 
-        <!-- Dashboard -->
         <section id="dashboard">
             <h2>Overview</h2>
+
             <div class="stats-container">
                 <div class="stat-card">
                     <h3 id="totalCount">0</h3>
                     <p>Total Complaints</p>
                 </div>
+
                 <div class="stat-card">
                     <h3 id="pendingCount">0</h3>
                     <p>Submitted</p>
                 </div>
+
                 <div class="stat-card">
                     <h3 id="workingCount">0</h3>
                     <p>Working on Problem</p>
                 </div>
+
                 <div class="stat-card">
                     <h3 id="resolvedCount">0</h3>
                     <p>Resolved</p>
@@ -54,13 +60,15 @@
             </div>
         </section>
 
-        <!-- New complaint form -->
         <section id="new-complaint" class="content-card">
             <h2>Submit a Complaint</h2>
+
             <p class="section-description">
                 Report any problem related to campus facilities.
             </p>
+
             <form id="complaintForm">
+
                 <div class="form-group">
                     <label for="title">Complaint Title</label>
                     <input
@@ -70,8 +78,10 @@
                         required
                     >
                 </div>
+
                 <div class="form-group">
                     <label for="category">Category</label>
+
                     <select id="category" required>
                         <option value="">Select Category</option>
                         <option>Classroom</option>
@@ -83,6 +93,7 @@
                         <option>Other</option>
                     </select>
                 </div>
+
                 <div class="form-group">
                     <label for="location">Location</label>
                     <input
@@ -92,6 +103,7 @@
                         required
                     >
                 </div>
+
                 <div class="form-group">
                     <label for="description">Description</label>
                     <textarea
@@ -101,33 +113,34 @@
                         required
                     ></textarea>
                 </div>
+
                 <div class="form-group">
                     <label for="photo">Upload Photo (Optional)</label>
-                    <input
-                        type="file"
-                        id="photo"
-                        accept="image/*"
-                    >
+                    <input type="file" id="photo" accept="image/*">
                 </div>
+
                 <div class="anonymous-option">
                     <input type="checkbox" id="anonymous">
-                    <label for="anonymous">
-                        Submit anonymously
-                    </label>
+                    <label for="anonymous">Submit anonymously</label>
                 </div>
+
                 <button type="submit" class="submit-btn">
                     Submit Complaint
                 </button>
+
                 <p id="formMessage" class="form-message"></p>
+
             </form>
         </section>
 
-        <!-- My complaints -->
         <section id="my-complaints" class="content-card">
+
             <h2>My Complaints</h2>
+
             <p class="section-description">
-                Track the progress of your complaints.
+                Track the progress of your complaints and admin feedback.
             </p>
+
             <div class="table-container">
                 <table>
                     <thead>
@@ -136,18 +149,23 @@
                             <th>Category</th>
                             <th>Location</th>
                             <th>Status</th>
+                            <th>Admin Feedback</th>
                         </tr>
                     </thead>
+
                     <tbody id="complaintTable">
                         <tr>
-                            <td colspan="4">No complaints submitted yet.</td>
+                            <td colspan="5">Loading complaints...</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+
         </section>
+
     </main>
 
     <script src="student.js"></script>
+
 </body>
 </html>

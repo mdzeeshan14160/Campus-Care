@@ -8,47 +8,143 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <div class="login-page">
         <div class="login-card">
+
             <!-- Logo and heading -->
             <div class="login-heading">
                 <div class="logo">CC</div>
                 <h1>Campus Care</h1>
-                <p>
+                <p id="pageDescription">
                     Sign in to access campus support
                     and track campus issues.
                 </p>
             </div>
+
             <!-- Role selection -->
             <div class="role-selection">
                 <button type="button" class="role-btn active" data-role="Student">Student</button>
                 <button type="button" class="role-btn" data-role="Faculty">Faculty</button>
                 <button type="button" class="role-btn" data-role="Admin">Admin</button>
             </div>
+
             <!-- Login form -->
             <form id="loginForm">
+
                 <div class="form-group">
                     <label for="email">Email or ID</label>
-                    <input type="text" id="email" placeholder="Enter your email or ID" required>
+                    <input
+                        type="text"
+                        id="email"
+                        placeholder="Enter your email or ID"
+                        required
+                    >
                 </div>
+
                 <div class="form-group">
                     <label for="password">Password</label>
+
                     <div class="password-box">
-                        <input type="password" id="password" placeholder="Enter your password" required>
-                        <button type="button" id="togglePassword">Show</button>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button type="button" id="togglePassword">
+                            Show
+                        </button>
                     </div>
                 </div>
-                <button type="submit" class="login-btn">Login</button>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
             </form>
+
+            <!-- Admin registration code -->
+            <div class="form-group" id="adminCodeGroup" style="display:none;">
+                <label for="adminCode">Admin Registration Code</label>
+                <input
+                    type="password"
+                    id="adminCode"
+                    placeholder="Enter admin registration code"
+                >
+            </div>
+
+            <!-- Register form -->
+            <form id="registerForm" style="display:none;">
+
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Create Password</label>
+
+                    <div class="password-box">
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Create a password"
+                            required
+                        >
+
+                        <button type="button" id="toggleRegisterPassword">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Register
+                </button>
+
+            </form>
+
+            <!-- Switch between login and register -->
+            <p style="text-align:center; margin-top:18px;">
+                <span id="switchText">Don't have an account?</span>
+                <a href="#" id="switchMode" class="forgot-link">
+                    Register
+                </a>
+            </p>
+
             <!-- Forgot password -->
-            <a href="#" id="forgotPassword" class="forgot-link">Forgot Password?</a>
-            <!-- Login message -->
+            <a href="#" id="forgotPassword" class="forgot-link">
+                Forgot Password?
+            </a>
+
+            <!-- Message -->
             <p id="message" class="message"></p>
+
         </div>
+
         <p class="footer-text">
             Campus Care | College Grievance Management System
         </p>
     </div>
+
     <script src="script.js"></script>
+
 </body>
 </html>

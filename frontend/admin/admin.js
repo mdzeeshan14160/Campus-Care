@@ -1,5 +1,6 @@
 
 // CAMPUS CARE - ADMIN DASHBOARD
+
 const API_URL = "https://script.google.com/macros/s/AKfycbzIZbVNfA9cz9qNjTEp7yKkqkCFzJ3DdNwa0NRkqvH3KxESABR4gUcC-zfNmP_cqmgAUw/exec";
 
 const adminEmail = sessionStorage.getItem("userEmail");
@@ -11,7 +12,9 @@ let complaints = [];
 const table = document.getElementById("complaintTable");
 const message = document.getElementById("message");
 
+
 // LOGIN CHECK
+
 if (!adminEmail || !adminPasscode || adminRole !== "admin") {
     alert("Please login using an admin account.");
     window.location.href = "../../index.html";
@@ -19,15 +22,20 @@ if (!adminEmail || !adminPasscode || adminRole !== "admin") {
     document.getElementById("adminEmail").textContent = adminEmail;
 }
 
+
 // LOGOUT
+
 document.getElementById("logoutBtn").addEventListener("click", function() {
     sessionStorage.removeItem("userEmail");
     sessionStorage.removeItem("userPasscode");
     sessionStorage.removeItem("userRole");
+
     window.location.href = "../../index.html";
 });
 
+
 // SAFE TEXT DISPLAY
+
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, function(character) {
         const entities = {
@@ -37,11 +45,14 @@ function escapeHTML(value) {
             '"': "&quot;",
             "'": "&#39;"
         };
+
         return entities[character];
     });
 }
 
+
 // CONVERT SHEET DATA
+
 function normalizeComplaint(c) {
     return {
         complaintId: c.Complaint_ID,
@@ -54,11 +65,44 @@ function normalizeComplaint(c) {
         description: c.Description,
         photoUrl: c.Photo_URL,
         status: c.Status,
-        createdAt: c.Created_At
+        createdAt: c.Created_At,
+        feedback: c.Feedback
     };
 }
 
+
+// PARSE EXISTING FEEDBACK
+
+function parseFeedback(value) {
+    if (!value) {
+        return {
+            comment: "",
+            photoUrl: ""
+        };
+    }
+
+    try {
+        const parsed = JSON.parse(value);
+
+        if (parsed && typeof parsed === "object") {
+            return {
+                comment: parsed.comment || "",
+                photoUrl: parsed.photoUrl || ""
+            };
+        }
+    } catch (error) {
+        // Older feedback may be plain text.
+    }
+
+    return {
+        comment: String(value),
+        photoUrl: ""
+    };
+}
+
+
 // LOAD COMPLAINTS
+
 async function loadComplaints() {
     message.textContent = "Loading complaints...";
 
@@ -69,9 +113,7 @@ async function loadComplaints() {
             passcode: adminPasscode
         });
 
-        const response = await fetch(
-            API_URL + "?" + params.toString()
-        );
+        const response = await fetch(API_URL + "?" + params.toString());
 
         if (!response.ok) {
             throw new Error("Server response error: " + response.status);
@@ -79,11 +121,8 @@ async function loadComplaints() {
 
         const result = await response.json();
 
-        // Check the server response
         if (result.success !== true) {
-            throw new Error(
-                result.message || "Unable to load complaints."
-            );
+            throw new Error(result.message || "Unable to load complaints.");
         }
 
         complaints = (result.complaints || []).map(normalizeComplaint);
@@ -92,21 +131,23 @@ async function loadComplaints() {
         displayComplaints();
 
         message.textContent = "";
+
     } catch (error) {
         console.error("Load complaints error:", error);
 
-        message.textContent =
-            "Unable to load complaints: " + error.message;
+        message.textContent = "Unable to load complaints: " + error.message;
 
         table.innerHTML = `
             <tr>
-                <td colspan="10">Unable to load complaints.</td>
+                <td colspan="11">Unable to load complaints.</td>
             </tr>
         `;
     }
 }
 
+
 // DASHBOARD STATISTICS
+
 function displayStatistics() {
     const total = complaints.length;
 
@@ -128,7 +169,9 @@ function displayStatistics() {
     document.getElementById("resolvedComplaints").textContent = resolved;
 }
 
+
 // DISPLAY COMPLAINTS
+
 function displayComplaints() {
     const searchValue = document.getElementById("searchInput")
         .value.toLowerCase();
@@ -156,7 +199,7 @@ function displayComplaints() {
     if (filtered.length === 0) {
         table.innerHTML = `
             <tr>
-                <td colspan="10">No complaints found.</td>
+                <td colspan="11">No complaints found.</td>
             </tr>
         `;
         return;
@@ -179,6 +222,13 @@ function displayComplaints() {
             ? escapeHTML(new Date(c.createdAt).toLocaleDateString())
             : "N/A";
 
+        const feedback = parseFeedback(c.feedback);
+
+        const feedbackLabel =
+            feedback.comment || feedback.photoUrl
+                ? "Edit Feedback"
+                : "Add Feedback";
+
         return `
             <tr>
                 <td>${escapeHTML(c.complaintId)}</td>
@@ -189,43 +239,73 @@ function displayComplaints() {
                 <td>${submittedBy}</td>
                 <td>${photo}</td>
                 <td>${escapeHTML(c.status)}</td>
+
                 <td>
                     <select
                         class="status-select"
                         id="status-${escapeHTML(c.complaintId)}">
+
                         <option value="Submitted"
                             ${c.status === "Submitted" ? "selected" : ""}>
                             Submitted
                         </option>
+
                         <option value="Working on Problem"
                             ${c.status === "Working on Problem" ? "selected" : ""}>
                             Working on Problem
                         </option>
+
                         <option value="Resolved"
                             ${c.status === "Resolved" ? "selected" : ""}>
                             Resolved
                         </option>
+
                     </select>
+
                     <button
                         class="update-btn"
                         data-id="${escapeHTML(c.complaintId)}">
                         Update
                     </button>
                 </td>
+
+                <td>
+                    <button
+                        type="button"
+                        class="update-btn feedback-open-btn"
+                        data-id="${escapeHTML(c.complaintId)}">
+                        ${feedbackLabel}
+                    </button>
+                </td>
+
                 <td>${date}</td>
             </tr>
         `;
     }).join("");
 
+
     // STATUS UPDATE EVENTS
-    document.querySelectorAll(".update-btn").forEach(button => {
+
+    document.querySelectorAll(".update-btn[data-id]:not(.feedback-open-btn)")
+        .forEach(button => {
+            button.addEventListener("click", function() {
+                updateComplaintStatus(this.dataset.id);
+            });
+        });
+
+
+    // FEEDBACK OPEN EVENTS
+
+    document.querySelectorAll(".feedback-open-btn").forEach(button => {
         button.addEventListener("click", function() {
-            updateComplaintStatus(this.dataset.id);
+            openFeedbackForm(this.dataset.id);
         });
     });
 }
 
+
 // UPDATE COMPLAINT STATUS
+
 async function updateComplaintStatus(complaintId) {
     const select = document.getElementById("status-" + complaintId);
     const newStatus = select.value;
@@ -253,42 +333,212 @@ async function updateComplaintStatus(complaintId) {
 
         const result = await response.json();
 
-        // Check the server response
         if (result.success !== true) {
-            throw new Error(
-                result.message || "Status update failed."
-            );
+            throw new Error(result.message || "Status update failed.");
         }
 
         message.textContent = "Status updated successfully!";
+
         await loadComplaints();
+
     } catch (error) {
         console.error("Status update error:", error);
 
-        message.textContent =
-            "Status update failed: " + error.message;
+        message.textContent = "Status update failed: " + error.message;
     }
 }
 
+
+// OPEN FEEDBACK FORM
+
+function openFeedbackForm(complaintId) {
+    const complaint = complaints.find(
+        c => String(c.complaintId) === String(complaintId)
+    );
+
+    if (!complaint) {
+        return;
+    }
+
+    const feedback = parseFeedback(complaint.feedback);
+
+    document.getElementById("feedbackComplaintId").textContent =
+        "Complaint ID: " + complaintId;
+
+    document.getElementById("feedbackComplaintIdInput").value =
+        complaintId;
+
+    document.getElementById("feedbackComment").value =
+        feedback.comment;
+
+    document.getElementById("feedbackPhoto").value = "";
+
+    document.getElementById("feedbackMessage").textContent = "";
+
+    document.getElementById("feedbackSection").style.display = "block";
+
+    document.getElementById("feedbackSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// CONVERT PHOTO TO BASE64
+
+function convertPhotoToBase64(file) {
+    return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            resolve(reader.result);
+        };
+
+        reader.onerror = function() {
+            reject(new Error("Photo could not be read."));
+        };
+
+        reader.readAsDataURL(file);
+    });
+}
+
+
+// SUBMIT FEEDBACK
+
+document.getElementById("feedbackForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const complaintId = document.getElementById(
+            "feedbackComplaintIdInput"
+        ).value;
+
+        const feedback = document.getElementById(
+            "feedbackComment"
+        ).value.trim();
+
+        const photo = document.getElementById(
+            "feedbackPhoto"
+        ).files[0];
+
+        const feedbackMessage = document.getElementById(
+            "feedbackMessage"
+        );
+
+        const submitButton = document.getElementById(
+            "feedbackSubmitBtn"
+        );
+
+        if (!feedback && !photo) {
+            feedbackMessage.style.color = "#b42318";
+            feedbackMessage.textContent =
+                "Please enter a comment or select a photo.";
+            return;
+        }
+
+        submitButton.disabled = true;
+
+        feedbackMessage.style.color = "#08776b";
+        feedbackMessage.textContent = "Submitting feedback...";
+
+        try {
+            let photoBase64 = "";
+
+            if (photo) {
+                photoBase64 = await convertPhotoToBase64(photo);
+            }
+
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify({
+                    action: "submitFeedback",
+                    email: adminEmail,
+                    passcode: adminPasscode,
+                    complaintId: complaintId,
+                    feedback: feedback,
+                    photoBase64: photoBase64,
+                    photoName: photo ? photo.name : ""
+                })
+            });
+
+            const result = await response.json();
+
+            if (result.success !== true) {
+                throw new Error(
+                    result.message || "Feedback submission failed."
+                );
+            }
+
+            feedbackMessage.style.color = "#08776b";
+            feedbackMessage.textContent =
+                "Feedback submitted successfully!";
+
+            await loadComplaints();
+
+            document.getElementById("feedbackForm").reset();
+
+            setTimeout(function() {
+                document.getElementById("feedbackSection").style.display = "none";
+            }, 1200);
+
+        } catch (error) {
+            console.error("Feedback error:", error);
+
+            feedbackMessage.style.color = "#b42318";
+            feedbackMessage.textContent =
+                "Feedback submission failed: " + error.message;
+
+        } finally {
+            submitButton.disabled = false;
+        }
+    }
+);
+
+
+// CANCEL FEEDBACK
+
+document.getElementById("cancelFeedbackBtn").addEventListener(
+    "click",
+    function() {
+        document.getElementById("feedbackForm").reset();
+
+        document.getElementById("feedbackSection").style.display = "none";
+
+        document.getElementById("feedbackMessage").textContent = "";
+    }
+);
+
+
 // SEARCH
+
 document.getElementById("searchInput").addEventListener(
     "input",
     displayComplaints
 );
 
+
 // STATUS FILTER
+
 document.getElementById("statusFilter").addEventListener(
     "change",
     displayComplaints
 );
 
+
 // REFRESH
+
 document.getElementById("refreshBtn").addEventListener(
     "click",
     loadComplaints
 );
 
+
 // INITIAL LOAD
+
 if (adminEmail && adminPasscode && adminRole === "admin") {
     loadComplaints();
 }
